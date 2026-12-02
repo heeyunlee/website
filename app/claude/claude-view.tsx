@@ -93,14 +93,6 @@ export function ClaudeView() {
   const t = ui.claude;
   const instructionsId = useId();
 
-  function getStop(gallery: HTMLDivElement, index: number) {
-    const frame = gallery.children[index] as HTMLElement;
-    return (
-      frame.offsetLeft -
-      (parseFloat(getComputedStyle(gallery).scrollPaddingLeft) || 0)
-    );
-  }
-
   return (
     <div className="select-none bg-[radial-gradient(ellipse_closest-side_at_50%_42%,rgb(255_232_190/0.11),transparent)]">
       <h1 className="sr-only">{ui.nav.claude}</h1>
@@ -111,18 +103,7 @@ export function ClaudeView() {
         role="region"
         aria-label={t.galleryLabel}
         aria-describedby={instructionsId}
-        tabIndex={0}
-        onKeyDown={(event) => {
-          if (event.target !== event.currentTarget) return;
-          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-          event.preventDefault();
-          const gallery = event.currentTarget;
-          gallery.scrollTo({
-            left: getStop(gallery, event.key === "ArrowLeft" ? 0 : 1),
-            behavior: "auto",
-          });
-        }}
-        className="relative flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth px-5 [scroll-padding-inline:1.25rem] [scrollbar-color:#514633_transparent] focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-2 motion-reduce:scroll-auto sm:gap-12 sm:px-12 sm:[scroll-padding-inline:3rem]"
+        className="flex flex-col px-5 sm:px-12"
       >
         {works.map((work, index) => (
           <GalleryWork key={work.id} work={work} first={index === 0} />
@@ -192,10 +173,10 @@ function GalleryWork({ work, first }: { work: Work; first: boolean }) {
   return (
     <section
       aria-labelledby={titleId}
-      className="relative grid w-[calc(100%-0.75rem)] flex-none snap-start content-start pb-12 pt-5 sm:w-[calc(100%-3rem)] sm:pt-8 lg:w-[calc(100%-7rem)]"
+      className="relative grid min-h-svh content-center py-12"
     >
       <figure
-        className="relative mx-auto grid w-full max-w-[calc(var(--art-width)+min(8vw,3.7rem)+2px+var(--label-width)+var(--label-gap))] grid-cols-[minmax(0,1fr)_var(--label-width)] items-center gap-x-[var(--label-gap)] [--label-gap:0.75rem] [--label-width:clamp(5.75rem,24vw,12rem)] sm:items-end sm:[--label-gap:1.75rem]"
+        className="relative mx-auto grid w-full max-w-[calc(var(--art-width)+min(8vw,3.7rem)+2px+var(--label-width)+var(--label-gap))] grid-cols-1 [--label-gap:0px] [--label-width:0px] sm:grid-cols-[minmax(0,1fr)_var(--label-width)] sm:items-end sm:gap-x-[var(--label-gap)] sm:[--label-gap:1.75rem] sm:[--label-width:clamp(5.75rem,24vw,12rem)]"
         style={
           {
             "--art-width": `clamp(12rem, 54dvh, 36rem) * ${work.aspect}`,
@@ -281,7 +262,7 @@ function GalleryWork({ work, first }: { work: Work; first: boolean }) {
               data-umami-event="claude-reveal"
               data-umami-event-work={work.id}
               disabled={complete}
-              className="min-h-8 text-zinc-300 underline-offset-4 hover:underline disabled:hidden"
+              className="min-h-11 text-zinc-300 sm:min-h-8 underline-offset-4 hover:underline disabled:hidden"
             >
               <AnimatedText text={t.reveal} />
             </button>
@@ -291,7 +272,7 @@ function GalleryWork({ work, first }: { work: Work; first: boolean }) {
               data-umami-event="claude-start-over"
               data-umami-event-work={work.id}
               disabled={!byVisitor}
-              className="min-h-8 text-zinc-300 underline-offset-4 hover:underline disabled:hidden"
+              className="min-h-11 text-zinc-300 sm:min-h-8 underline-offset-4 hover:underline disabled:hidden"
             >
               <AnimatedText text={t.startOver} />
             </button>
@@ -299,7 +280,7 @@ function GalleryWork({ work, first }: { work: Work; first: boolean }) {
         )}
         <figcaption
           id={titleId}
-          className="relative col-start-2 row-start-1 grid gap-2 text-[0.6875rem] leading-snug sm:gap-4 sm:pb-2 sm:text-xs sm:leading-relaxed"
+          className="relative col-start-1 row-start-3 mt-5 grid grid-cols-2 gap-4 text-[0.6875rem] leading-snug sm:col-start-2 sm:row-start-1 sm:mt-0 sm:grid-cols-1 sm:pb-2 sm:text-xs sm:leading-relaxed"
         >
           <WallLabel
             author={site.name}

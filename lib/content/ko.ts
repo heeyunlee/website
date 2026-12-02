@@ -79,7 +79,7 @@ export const ko: Translation = {
     },
     privacyPage: { lastUpdated: "최종 수정 {date}" },
     claude: {
-      instructions: "사진 위에 붓질해 모네의 그림을 만나 보세요. 옆으로 스크롤하면 다음 작품을 볼 수 있어요.",
+      instructions: "사진 위에 붓질해 모네의 그림을 만나 보세요. 스크롤하면 다음 작품을 볼 수 있어요.",
       galleryLabel: "Claude 갤러리",
       canvasAria: "{title}. 사진 위에서 마우스를 움직이거나 손가락을 드래그해 색을 칠해 보세요.",
       photoMedium: "사진",
