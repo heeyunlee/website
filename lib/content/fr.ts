@@ -79,7 +79,7 @@ export const fr: Translation = {
     },
     privacyPage: { lastUpdated: "Dernière mise à jour : {date}" },
     claude: {
-      instructions: "Passez le pinceau sur chaque photo pour révéler le tableau de Monet. Faites défiler la galerie horizontalement pour voir l’œuvre suivante.",
+      instructions: "Passez le pinceau sur chaque photo pour révéler le tableau de Monet. Faites défiler pour voir l’œuvre suivante.",
       galleryLabel: "Galerie Claude",
       canvasAria: "{title}. Déplacez la souris ou faites glisser le doigt sur la photo pour peindre.",
       photoMedium: "Photographie",

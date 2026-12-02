@@ -75,7 +75,7 @@ export const en: Translation = {
     },
     privacyPage: { lastUpdated: "Last updated {date}" },
     claude: {
-      instructions: "Brush over each photograph to reveal Monet’s painting. Scroll sideways to see the next work.",
+      instructions: "Brush over each photograph to reveal Monet’s painting. Scroll on to see the next work.",
       galleryLabel: "Claude gallery",
       canvasAria: "{title}. Move your mouse or drag a finger across the photograph to paint.",
       photoMedium: "Photograph",
